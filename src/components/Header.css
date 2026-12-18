@@ -33,25 +33,32 @@
   transition: transform 0.3s ease;
 }
 
-.logo-section:hover {
-  transform: scale(1.05);
-}
-
 .logo-icon {
-  /* margin-right: 1rem;
-  animation: drive 3s ease-in-out forwards; */
-   position: absolute;
-    left: 0;
-    animation: drive 3s ease-in-out forwards;
-  /* display: inline-block;  */
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  cursor: pointer;
+  animation: truck-entry 3s ease-in-out forwards;
 }
 
-@keyframes drive {
+@keyframes truck-entry {
   0% {
     transform: translateX(0);
   }
   100% {
     transform: translateX(500px);
+  }
+}
+
+@keyframes truck-hover {
+  0%, 100% {
+    transform: translateX(500px);
+  }
+  49.99% {
+    transform: translateX(calc(100vw + 60px));
+  }
+  50% {
+    transform: translateX(-60px);
   }
 }
 
@@ -129,6 +136,14 @@
   color: #ffd700;
 }
 
+.nav-icon {
+  display: none;
+}
+
+.nav-label {
+  display: inline;
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .header-container {
@@ -145,37 +160,69 @@
 
   .nav-menu {
     position: fixed;
-    top: 100%;
+    top: 72px;
     left: 0;
-    right: 0;
+    bottom: 0;
+    right: auto;
+    width: 72px;
+    overflow: hidden;
     background: rgba(0, 31, 61, 0.98);
     backdrop-filter: blur(10px);
-    transform: translateY(-100%);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .nav-menu.open {
-    transform: translateY(0);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
     opacity: 1;
     visibility: visible;
+    transform: none;
+    transition: width 0.3s ease;
+  }
+
+  .nav-menu.open,
+  .nav-menu:hover,
+  .nav-menu:focus-within {
+    width: 240px;
   }
 
   .nav-list {
     flex-direction: column;
     gap: 0;
-    padding: 2rem 0;
+    width: 240px;
+    padding: 1.25rem 0;
   }
 
   .nav-link {
-    display: block;
-    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 56px;
+    box-sizing: border-box;
+    padding: 0 1.25rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
   }
 
   .nav-link::after {
     display: none;
+  }
+
+  .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    min-width: 32px;
+    font-size: 1.25rem;
+  }
+
+  .nav-label {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-menu.open .nav-label,
+  .nav-menu:hover .nav-label,
+  .nav-menu:focus-within .nav-label {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .nav-link:hover,

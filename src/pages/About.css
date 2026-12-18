@@ -92,6 +92,10 @@
   object-fit: cover;
 }
 
+.ceo-image img {
+  object-position: center 20%;
+}
+
 .member-info h3 {
   color: #001f3d;
   margin-bottom: 0.5rem;

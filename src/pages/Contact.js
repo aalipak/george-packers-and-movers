@@ -62,8 +62,8 @@ const Contact = () => {
     {
       icon: <FaEnvelope />,
       title: "Email",
-      content: "info.gpm@gmail.com",
-      link: "mailto:info.gpm@gmail.com"
+      content: "georgepackersandmovers@gmail.com",
+      link: "mailto:georgepackersandmovers@gmail.com"
     },
     {
       icon: <FaMapMarkerAlt />,

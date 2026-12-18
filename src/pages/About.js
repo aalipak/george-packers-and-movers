@@ -109,6 +109,11 @@ const About = () => {
                 From careful packing to secure transportation, we take care of every detail so you can 
                 focus on the excitement of your new beginning.
               </p>
+              <p>
+                We are also growing our international network through collaborations with UK companies
+                and the UK market. Our experience extends to the diplomatic sector, with service
+                connections and support for the Italian, Malaysia, Kenya, and Russia embassies.
+              </p>
             </motion.div>
             <motion.div 
               className="story-image"
@@ -145,8 +150,8 @@ const About = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <div className="member-image">
-                <img src="/ceo.jpg" alt="Mr Hasroon Anjum" />
+              <div className="member-image ceo-image">
+                <img src="/ceo.jpg" alt="Mr Hasroon Anjum, CEO and Founder" />
               </div>
               <div className="member-info">
                 <h3>Mr Hasroon Anjum</h3>

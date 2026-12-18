@@ -192,7 +192,7 @@ The website can be deployed to any static hosting service:
 
 For any questions or support, please contact:
 - **Phone**: +92-3125614051
-- **Email**: info.gpm@gmail.com
+- **Email**: georgepackersandmovers@gmail.com
 
 ## 📄 License
 

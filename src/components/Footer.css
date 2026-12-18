@@ -64,6 +64,12 @@
   align-items: center;
   gap: 0.5rem;
   color: #e0e0e0;
+  min-width: 0;
+}
+
+.contact-item > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-icon {

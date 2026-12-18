@@ -9,16 +9,14 @@ const Footer = () => {
 
   const footerSections = [
     {
-      title: "About Us",
-      content: "Your trusted partner in moving, making your relocation effortless and stress-free.",
-      type: "about"
+      title: "George Packers & Movers"
     },
     {
       title: "Contact Info",
       type: "contact",
       items: [
         { icon: <FaPhone />, text: "+92-3125614051" },
-        { icon: <FaEnvelope />, text: "info.gpm@gmail.com" }
+        { icon: <FaEnvelope />, text: "georgepackersandmovers@gmail.com" }
       ]
     },
     {
@@ -62,15 +60,6 @@ const Footer = () => {
               viewport={{ once: true }}
             >
               <h3>{section.title}</h3>
-
-              {section.type === "about" && (
-                <>
-                  <div>
-                    <span>George Packers & Movers</span>
-                  </div>
-                  <p>{section.content}</p>
-                </>
-              )}
 
               {section.type === "contact" && (
                 <div className="contact-info">

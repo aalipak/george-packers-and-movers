@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import {
+  FaBars,
+  FaTimes,
+  FaHome,
+  FaInfoCircle,
+  FaTruck,
+  FaStar,
+  FaEnvelope
+} from 'react-icons/fa';
 import './Header.css';
 
 const Header = () => {
@@ -27,11 +35,11 @@ const Header = () => {
   };
 
   const navItems = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About Us' },
-    { path: '/services', label: 'Services' },
-    { path: '/testimonials', label: 'Testimonials' },
-    { path: '/contact', label: 'Contact Us' }
+    { path: '/', label: 'Home', icon: <FaHome /> },
+    { path: '/about', label: 'About Us', icon: <FaInfoCircle /> },
+    { path: '/services', label: 'Services', icon: <FaTruck /> },
+    { path: '/testimonials', label: 'Testimonials', icon: <FaStar /> },
+    { path: '/contact', label: 'Contact Us', icon: <FaEnvelope /> }
   ];
 
   return (
@@ -73,7 +81,8 @@ const Header = () => {
                   className={`nav-link ${location.pathname === item.path ? 'active' : ''}`}
                   onClick={closeMenu}
                 >
-                  {item.label}
+                  <span className="nav-icon" aria-hidden="true">{item.icon}</span>
+                  <span className="nav-label">{item.label}</span>
                 </Link>
               </motion.li>
             ))}

@@ -178,10 +178,16 @@
   font-size: 1.1rem;
 }
 
+.info-content {
+  min-width: 0;
+}
+
 .info-link {
+  display: block;
   color: #666;
   text-decoration: none;
   transition: color 0.3s ease;
+  overflow-wrap: anywhere;
 }
 
 .info-link:hover {
