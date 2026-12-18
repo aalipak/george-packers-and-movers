@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/static/css/main.b5815b21.css",
+    "main.js": "/static/js/main.a32f0e23.js",
+    "static/media/hero.jpg": "/static/media/hero.4dfbe7f125365995c55e.jpg",
+    "static/media/bg.jpg": "/static/media/bg.624f803c26cc5c9cdc8e.jpg",
+    "index.html": "/index.html",
+    "main.b5815b21.css.map": "/static/css/main.b5815b21.css.map",
+    "main.a32f0e23.js.map": "/static/js/main.a32f0e23.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b5815b21.css",
+    "static/js/main.a32f0e23.js"
+  ]
+}

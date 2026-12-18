@@ -1,0 +1,278 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(0, 31, 61, 0.95);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  padding: 1rem 0;
+}
+
+.header.scrolled {
+  background: rgba(0, 31, 61, 0.98);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  padding: 0.8rem 0;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.logo-icon {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  cursor: pointer;
+  --truck-stop: 500px;
+  animation: truck-entry 3s ease-in-out forwards;
+}
+
+@keyframes truck-entry {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(var(--truck-stop));
+  }
+}
+
+@keyframes truck-hover {
+  0%, 100% {
+    transform: translateX(var(--truck-stop));
+  }
+  49.99% {
+    transform: translateX(calc(100vw + 60px));
+  }
+  50% {
+    transform: translateX(-60px);
+  }
+}
+
+.logo-icon img {
+  width: 300px; 
+  height:300px;
+  border-radius: 50%;
+}
+
+
+.company-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffd700;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffd700;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 1rem;
+  }
+
+  .company-name {
+    font-size: 1.2rem;
+  }
+
+  .nav-menu {
+    position: fixed;
+    right: 0.75rem;
+    top: 3rem;
+    bottom: auto;
+    transform: none;
+    z-index: 1001;
+    width: 64px;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    padding: 0.35rem;
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 24px;
+    background: rgba(0, 31, 61, 0.96);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    transition: width 0.25s ease, border-radius 0.25s ease;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 210px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-list li {
+    display: block;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    transition: width 0.25s ease;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border-bottom: 0;
+    white-space: nowrap;
+    transition: width 0.25s ease, justify-content 0.25s ease,
+      border-radius 0.25s ease, background 0.25s ease;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: rgba(255, 215, 0, 0.1);
+  }
+
+  .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-width: 48px;
+    font-size: 1.5rem;
+  }
+
+  .nav-label {
+    display: inline;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateX(-6px);
+    transition: max-width 0.25s ease, opacity 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .nav-menu:hover,
+  .nav-menu:focus-within,
+  .nav-menu:active {
+    width: 210px;
+    border-radius: 28px;
+  }
+
+  .nav-menu:hover .nav-list li,
+  .nav-menu:focus-within .nav-list li,
+  .nav-menu:active .nav-list li,
+  .nav-menu:hover .nav-link,
+  .nav-menu:focus-within .nav-link,
+  .nav-menu:active .nav-link {
+    width: 210px;
+  }
+
+  .nav-menu:hover .nav-link,
+  .nav-menu:focus-within .nav-link,
+  .nav-menu:active .nav-link {
+    justify-content: flex-start;
+    border-radius: 24px;
+  }
+
+  .nav-menu:hover .nav-label,
+  .nav-menu:focus-within .nav-label,
+  .nav-menu:active .nav-label {
+    max-width: 150px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .company-name {
+    font-size: 1rem;
+  }
+
+  .logo-icon {
+    margin-right: 0.5rem;
+  }
+
+  .nav-menu {
+    right: 0.5rem;
+    top: 5rem;
+    bottom: auto;
+  }
+
+  .nav-list li {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+  }
+} 
